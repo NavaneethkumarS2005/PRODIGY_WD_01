@@ -1,0 +1,230 @@
+/* Base Reset and Typography */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+    background-color: #111;
+}
+
+/* =========================================
+   Navigation Bar Styles
+   ========================================= */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    transition: all 0.4s ease;
+    z-index: 1000;
+    background-color: transparent;
+}
+
+/* Scrolled state for navigation bar */
+nav.scrolled {
+    background-color: #ffffff;
+    padding: 15px 8%;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo styling */
+nav .logo {
+    font-size: 26px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 1px;
+    transition: color 0.4s ease;
+    cursor: pointer;
+}
+
+nav.scrolled .logo {
+    color: #222222;
+}
+
+/* Navigation Links */
+nav .nav-links {
+    display: flex;
+    list-style: none;
+}
+
+nav .nav-links li {
+    margin-left: 40px;
+}
+
+nav .nav-links li a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 400;
+    transition: color 0.3s ease;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+nav.scrolled .nav-links li a {
+    color: #444444;
+}
+
+/* Hover effect with underline */
+nav .nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background-color: #ff5722;
+    bottom: 0;
+    left: 0;
+    transition: width 0.3s ease;
+}
+
+nav .nav-links li a:hover::after {
+    width: 100%;
+}
+
+nav .nav-links li a:hover {
+    color: #ff5722;
+}
+
+nav.scrolled .nav-links li a:hover {
+    color: #ff5722;
+}
+
+/* =========================================
+   Mobile Hamburger Menu
+   ========================================= */
+.burger {
+    display: none;
+    cursor: pointer;
+}
+
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: #ffffff;
+    margin: 5px;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+nav.scrolled .burger div {
+    background-color: #222222;
+}
+
+/* =========================================
+   Section Styles
+   ========================================= */
+section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.content {
+    max-width: 800px;
+}
+
+.content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.content p {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+}
+
+/* Individual Section Backgrounds */
+.home-section {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+}
+
+.about-section {
+    background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+}
+
+.services-section {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+}
+
+.contact-section {
+    background: linear-gradient(135deg, #5f2c82 0%, #49a09d 100%);
+}
+
+/* =========================================
+   Responsive Media Queries
+   ========================================= */
+@media screen and (max-width: 768px) {
+    .content h1 {
+        font-size: 2.2rem;
+    }
+
+    .content p {
+        font-size: 1rem;
+    }
+
+    .nav-links {
+        position: absolute;
+        right: 0px;
+        height: 100vh;
+        top: 0;
+        background-color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        transform: translateX(100%);
+        transition: transform 0.4s ease-in-out;
+    }
+
+    .nav-links li {
+        margin: 25px 0;
+    }
+
+    .nav-links li a {
+        color: #222222;
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    .burger {
+        display: block;
+        z-index: 1001;
+    }
+    
+    /* Toggle classes for mobile menu */
+    .nav-active {
+        transform: translateX(0%);
+    }
+
+    .toggle .line1 {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+    .toggle .line2 {
+        opacity: 0;
+    }
+    .toggle .line3 {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+    
+    /* Darken burger icon when menu is open on white background */
+    nav .burger.toggle div {
+        background-color: #222222;
+    }
+}
